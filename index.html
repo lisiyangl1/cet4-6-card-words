@@ -458,8 +458,8 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
       </div>
       <div class="review-empty" id="reviewEmpty" style="display:none">
         <span style="font-size:34px">📚</span>
-        <span>还没有收藏的单词</span>
-        <span>先去拆包，点开单词点「收藏」再来复习</span>
+        <span>还没有收下的单词</span>
+        <span>先去拆包，点开单词点「收下」再来复习</span>
         <button class="primary-btn" id="goOpen"><span>去拆卡</span></button>
       </div>
       <div class="review-done" id="reviewDone" style="display:none">
@@ -492,7 +492,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
       <div class="syn-chips" id="detailSyn"></div>
     </div>
     <div class="detail-actions">
-      <button class="mark-btn mastered" id="markMastered"><span>⭐ 收藏</span></button>
+      <button class="mark-btn mastered" id="markMastered"><span>⭐ 收下了（已掌握）</span></button>
     </div>
   </div>
 </div>
@@ -7713,13 +7713,13 @@ function updateMarkButtons(){
   const btn = $('markMastered');
   btn.classList.toggle('active', mastered);
   const sp = btn.querySelector('span');
-  if(sp) sp.textContent = mastered ? '✓ 已收藏' : '⭐ 收藏';
+  if(sp) sp.textContent = mastered ? '✓ 已收下（已掌握）' : '⭐ 收下了（已掌握）';
 }
 function markWord(){
   if(!currentWord) return;
   const w = currentWord.w;
-  if(state.mastered[w]){ delete state.mastered[w]; toast('已取消收藏'); }
-  else { state.mastered[w] = true; toast('已收藏'); }
+  if(state.mastered[w]){ delete state.mastered[w]; toast('已取消收下'); }
+  else { state.mastered[w] = true; toast('已收下（已掌握）'); }
   saveState();
   closeDetail();
 }
